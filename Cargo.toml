@@ -1,0 +1,9 @@
+[package]
+name = "b64url-codec"
+version = "0.1.0"
+edition = "2021"
+authors = ["attoo07"]
+license = "MIT"
+description = "URL-safe Base64 codec with buffered stdio"
+
+[dependencies]
