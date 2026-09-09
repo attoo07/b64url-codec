@@ -104,3 +104,29 @@ pub fn decode(input: &str, url_safe: bool) -> Result<Vec<u8>, CodecError> {
     }
     Ok(out)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn encodes_standard_padding() {
+        assert_eq!(encode(b"hello", false, true), "aGVsbG8=");
+    }
+
+    #[test]
+    fn encodes_url_safe_without_padding() {
+        assert_eq!(encode(&[0xfb, 0xff], true, false), "-_8");
+    }
+
+    #[test]
+    fn decodes_standard_and_url_safe() {
+        assert_eq!(decode("aGVsbG8=", false).unwrap(), b"hello".to_vec());
+        assert_eq!(decode("-_8", true).unwrap(), vec![0xfb, 0xff]);
+    }
+
+    #[test]
+    fn rejects_bad_padding() {
+        assert!(matches!(decode("abc===", false), Err(CodecError::InvalidPadding)));
+    }
+}
