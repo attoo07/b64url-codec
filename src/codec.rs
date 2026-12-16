@@ -129,4 +129,9 @@ mod tests {
     fn rejects_bad_padding() {
         assert!(matches!(decode("abc===", false), Err(CodecError::InvalidPadding)));
     }
+
+    #[test]
+    fn rejects_invalid_char() {
+        assert!(matches!(decode("a$bc", false), Err(CodecError::InvalidChar('$'))));
+    }
 }
